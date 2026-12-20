@@ -6,127 +6,143 @@
 <title>FG List</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --sky1:#2f6bff; --sky2:#0b2a8f;
-    --wood1:#b8652f; --wood2:#a1582c;
-    --gold:#ffd23f; --silver:#e3ebf5; --bronze:#f0954f;
-    --cream:#fff3dc; --ink:#1a0d04; --soft:#ffe6c7;
+    --bg:#0d111c; --s1:#151a2b; --s2:#1c2238; --s3:#242b47; --line:#262e4a;
+    --text:#e7eaf6; --muted:#8c94b3; --accent:#8b9bff;
+    --gold:#f5c542; --silver:#cdd6e6; --bronze:#dd8f55;
   }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;font-weight:600;color:#fff;
-    background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-    background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),
-                     linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);
-    background-size:64px 64px}
-  a{color:var(--gold)}
-  .outline{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
-  .outline-sm{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--accent)}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  header{text-align:center;padding:30px 16px 0}
-  .logo{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(3rem,10vw,5rem);margin:0;color:var(--gold);letter-spacing:3px;line-height:1;
-    text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 7px 0 #000}
-  .tagline{margin:12px 0 0;font-size:1rem;color:#dfe8ff}
-  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0 12px}
-  nav a{font-family:'Lilita One',sans-serif;font-size:1.15rem;color:#fff;text-decoration:none;padding:8px 18px;border-radius:12px;border:3px solid #000;
-    background:linear-gradient(#77e650,#3fae1d);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
-  nav a.active{background:linear-gradient(#ffe36a,#f2b705)}
-  nav a:active{transform:translateY(2px)}
-  nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .ground{height:46px;margin-top:26px;border-top:4px solid #fff;
-    background:repeating-linear-gradient(90deg,#0d2f9c 0 62px,#081f6e 62px 64px)}
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(13,17,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 24px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Lexend,sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:.3px}
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:8px}
+  nav a:hover{color:#fff;background:var(--s1)}
+  nav a.active{color:#fff;background:var(--s2)}
 
-  main{max-width:880px;margin:0 auto;padding:26px 16px 70px}
-  .search{width:100%;padding:13px 16px;font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:3px solid #000;border-radius:12px;margin-bottom:16px}
-  .search:focus{outline:3px solid var(--gold);outline-offset:2px}
+  main{max-width:1280px;margin:0 auto;padding:28px 24px 80px}
+  .page-head{margin-bottom:16px}
+  .page-head h1{font-family:Lexend,sans-serif;font-weight:700;font-size:1.9rem;margin:0}
+  .page-head p{color:var(--muted);margin:6px 0 0}
+  .narrow{max-width:780px;margin:0 auto}
 
-  .card{border:3px solid #000;border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--wood1)}
-  .card:nth-child(even){background:var(--wood2)}
-  .card-head{display:flex;align-items:center;gap:16px;width:100%;padding:14px 18px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-  .card-head:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:12px}
-  .rank{font-family:'Lilita One',sans-serif;font-size:1.9rem;min-width:58px;color:#fff}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:24px;align-items:start}
+  @media(max-width:980px){.split{grid-template-columns:1fr}}
+
+  .search{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--s1);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+  .search::placeholder{color:var(--muted)}
+  .search:focus{outline:none;border-color:var(--accent)}
+
+  /* list rows */
+  .rows{display:flex;flex-direction:column;gap:6px}
+  .item{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:var(--s1);border:1px solid var(--line);border-left:3px solid transparent;border-radius:10px;padding:14px 18px}
+  .item:hover{background:var(--s2)}
+  .item.sel{background:var(--s2);border-left-color:var(--accent)}
+  .rk{font-family:Lexend,sans-serif;font-weight:700;font-size:1.3rem;color:var(--muted);font-variant-numeric:tabular-nums}
   .r1{color:var(--gold)} .r2{color:var(--silver)} .r3{color:var(--bronze)}
-  .head-text{display:flex;flex-direction:column;min-width:0}
-  .title{font-family:'Lilita One',sans-serif;font-size:1.4rem;letter-spacing:.5px;overflow-wrap:anywhere}
-  .sub{font-size:.88rem;color:var(--soft);margin-top:2px}
-  .pts{margin-left:auto;font-family:'Lilita One',sans-serif;font-size:1.15rem;color:var(--gold);background:rgba(0,0,0,.3);padding:6px 12px;border-radius:10px;white-space:nowrap}
-  .chev{font-size:.8rem;transition:transform .2s}
-  .open .chev{transform:rotate(180deg)}
-  .card-body{display:none;padding:16px 18px 20px;border-top:3px solid rgba(0,0,0,.35);background:rgba(0,0,0,.18)}
-  .open .card-body{display:block}
+  .nm{font-family:Lexend,sans-serif;font-weight:600;font-size:1.08rem;overflow-wrap:anywhere}
+  .meta{color:var(--muted);font-size:.86rem;margin-top:3px}
+  .pt{font-family:Lexend,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pt small{color:var(--muted);font-weight:500;margin-left:3px}
 
-  .btn{font-family:'Lilita One',sans-serif;font-size:1rem;color:#fff;padding:8px 14px;border:3px solid #000;border-radius:10px;cursor:pointer;
-    background:linear-gradient(#5fc8ff,#2b8fe0);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-  .btn:active{transform:translateY(2px)}
-  h4{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.15rem;color:var(--gold);margin:18px 0 10px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font:inherit;font-weight:800;color:var(--ink);background:var(--cream);padding:6px 13px;border:2px solid #000;border-radius:999px;cursor:pointer}
-  .chip.active{background:var(--gold)}
-  .chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .video{position:relative;aspect-ratio:16/9;margin-top:14px;border:3px solid #000;border-radius:10px;overflow:hidden;background:#000}
+  /* side panel */
+  .panel{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:14px}
+  @media(max-width:980px){.panel{position:static;max-height:none}}
+  .video{position:relative;aspect-ratio:16/9;background:#000}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .vcap{margin:8px 0 0;font-size:.9rem;color:var(--soft)}
-  .novideo{margin-top:14px;padding:26px;text-align:center;border-radius:10px;background:rgba(0,0,0,.3);color:var(--soft)}
-  .muted{color:var(--soft)}
+  .novideo{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--s2);color:var(--muted)}
+  .pbody{padding:20px}
+  .ptitle{display:flex;align-items:baseline;gap:12px}
+  .ptitle .rk{font-size:1.6rem}
+  .ptitle h2{font-family:Lexend,sans-serif;font-weight:700;font-size:1.55rem;margin:0;overflow-wrap:anywhere}
+  .psub{color:var(--muted);margin:6px 0 0}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
+  .fact{background:var(--s2);border-radius:8px;padding:10px 12px;min-width:0}
+  .fact small{display:block;color:var(--muted);font-size:.76rem;margin-bottom:3px}
+  .fact b{font-family:Lexend,sans-serif;font-weight:600;overflow-wrap:anywhere}
+  .copy{background:var(--s3);border:0;border-radius:6px;padding:3px 8px;font-size:.78rem;cursor:pointer;margin-top:4px}
+  .copy:hover{background:var(--accent);color:#0d111c}
+  h3{font-family:Lexend,sans-serif;font-weight:600;font-size:.95rem;color:var(--muted);margin:22px 0 8px}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-  .stat{background:rgba(0,0,0,.28);border-radius:10px;padding:10px 12px}
-  .stat small{display:block;color:var(--soft);font-size:.8rem}
-  .stat b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.2rem}
-  .row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:2px solid rgba(0,0,0,.22)}
-  .row:last-child{border-bottom:0}
-  .row .grow{flex:1;min-width:0}
-  .row .date{font-size:.85rem;color:var(--soft)}
-  .row .rp{font-family:'Lilita One',sans-serif;color:var(--gold);white-space:nowrap}
-  .tick{color:var(--gold);font-weight:800}
+  .vlist{display:flex;flex-direction:column;gap:2px}
+  .vrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;cursor:pointer}
+  .vrow:hover{background:var(--s2)}
+  .vrow.sel{background:var(--s2);box-shadow:inset 3px 0 0 var(--accent)}
+  .vrow .grow{flex:1;min-width:0;font-weight:500}
+  .vrow .date,.line .date{color:var(--muted);font-size:.84rem;white-space:nowrap}
+  .play{color:var(--accent);font-size:.8rem}
+  .noplay{color:var(--muted);font-size:.8rem}
+  .badge{font-size:.7rem;font-weight:600;color:#0d111c;background:var(--gold);padding:2px 6px;border-radius:4px;margin-left:6px}
 
-  .panel{border:3px solid #000;border-radius:14px;background:var(--wood1);padding:20px 22px;margin-bottom:12px}
-  .panel:nth-child(even){background:var(--wood2)}
-  .panel h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.5rem;margin:0 0 4px}
-  .panel .date{color:var(--soft);font-size:.88rem;margin:0 0 12px}
-  .panel p{line-height:1.6}
-  .post{white-space:pre-line;line-height:1.6;margin:0}
-  .log{display:flex;gap:16px;padding:12px 0;border-bottom:2px solid rgba(0,0,0,.22)}
+  .line{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .line:last-child{border-bottom:0}
+  .line .grow{flex:1;min-width:0}
+  .line .lp{font-family:Lexend,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .line .pos{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+
+  /* news, changelog, rules */
+  .card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:12px}
+  .card h2{font-family:Lexend,sans-serif;font-weight:700;font-size:1.3rem;margin:0}
+  .card .when{color:var(--muted);font-size:.86rem;margin:4px 0 12px}
+  .post{white-space:pre-line;line-height:1.65;margin:0}
+  .log{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
   .log:last-child{border-bottom:0}
-  .log .when{min-width:100px;font-family:'Lilita One',sans-serif;color:var(--gold)}
-  .rules ul{padding-left:20px;margin:0}
-  .rules li{margin:8px 0;line-height:1.55}
-  .message{text-align:center;padding:50px 20px;font-size:1.1rem}
+  .log .when{margin:0;font-variant-numeric:tabular-nums}
+  .rules ul{padding-left:20px;margin:12px 0 0}
+  .rules li{margin:9px 0;line-height:1.6}
+  .rules p{line-height:1.65}
+  .muted{color:var(--muted)}
+  .message{text-align:center;padding:60px 20px;color:var(--muted)}
 
-  @media(max-width:560px){
-    .card-head{gap:10px;padding:12px}
-    .rank{min-width:44px;font-size:1.5rem}
-    .title{font-size:1.15rem}
-    .chev{display:none}
-    .log{flex-direction:column;gap:2px}
+  @media(max-width:600px){
+    main{padding:20px 14px 60px}
+    .topbar-inner{padding:10px 14px;gap:10px}
+    nav{margin-left:0}
+    .item{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px}
+    .facts{grid-template-columns:1fr 1fr}
+    .log{grid-template-columns:1fr;gap:2px}
   }
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1 class="logo">FG List</h1>
-  <p class="tagline outline-sm">The hardest levels made by us, ranked.</p>
-  <nav id="nav">
-    <a href="#list">List</a>
-    <a href="#leaderboard">Leaderboard</a>
-    <a href="#news">News</a>
-    <a href="#changelog">Changelog</a>
-    <a href="#rules">Rules</a>
-  </nav>
-  <div class="ground"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#list">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="5" fill="#f5c542" stroke="#000" stroke-width="2"/>
+        <rect x="7" y="7" width="14" height="14" rx="2" fill="#0d111c"/>
+        <rect x="11" y="11" width="6" height="6" rx="1" fill="#8b9bff"/>
+      </svg>
+      FG List
+    </a>
+    <nav id="nav">
+      <a href="#list">List</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#news">News</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#rules">Rules</a>
+    </nav>
+  </div>
 </header>
-<main id="view"><p class="message outline-sm">Loading the list…</p></main>
+<main id="view"><p class="message">Loading the list…</p></main>
 
 <script>
-// ====== PASTE YOUR PUBLISHED CSV LINKS HERE ======
+// ====== YOUR PUBLISHED CSV LINKS ======
 const LIST_CSV      = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcMJsR--Yy1LJkeCapgGvP6PyugNq1JNJkJaFrUV6B28n8dX_pPqtuRnOFO9hU4_Ho-bhtQvAuEXqw/pub?gid=1200398751&single=true&output=csv";
 const RECORDS_CSV   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcMJsR--Yy1LJkeCapgGvP6PyugNq1JNJkJaFrUV6B28n8dX_pPqtuRnOFO9hU4_Ho-bhtQvAuEXqw/pub?gid=2099674489&single=true&output=csv";
 const NEWS_CSV      = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcMJsR--Yy1LJkeCapgGvP6PyugNq1JNJkJaFrUV6B28n8dX_pPqtuRnOFO9hU4_Ho-bhtQvAuEXqw/pub?gid=1707613720&single=true&output=csv";
 const CHANGELOG_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcMJsR--Yy1LJkeCapgGvP6PyugNq1JNJkJaFrUV6B28n8dX_pPqtuRnOFO9hU4_Ho-bhtQvAuEXqw/pub?gid=705214964&single=true&output=csv";
-// =================================================
+// ======================================
 
 /* ---------- helpers ---------- */
 function parseCSV(text){
@@ -156,23 +172,21 @@ function dateVal(s){
   const t=Date.parse(s);return isNaN(t)?0:t;
 }
 const rankClass=n=>n<=3?"r"+n:"";
+const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
 
 /* ---------- data ---------- */
 let levels=[],players=[],news=[],changelog=[];
 const levelByKey={},playerByKey={};
-const open=new Set(),chosen={};
-const query={list:"",leaderboard:""};
+const state={selLevel:null,selPlayer:null,chosen:{},query:{list:"",leaderboard:""}};
 
-async function getCSV(url){
-  if(!url||url.startsWith("PASTE"))return[];
-  const r=await fetch(url);if(!r.ok)throw new Error(r.status);
-  return toObjects(await r.text());
+async function getCSV(url,optional){
+  try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);return toObjects(await r.text());}
+  catch(e){if(optional)return[];throw e;}
 }
 
 async function load(){
   try{
-    const [L,R,N,C]=await Promise.all([LIST_CSV,RECORDS_CSV,NEWS_CSV,CHANGELOG_CSV].map(getCSV));
-    if(!L.length){showMessage("Paste your published List link at the top of the script to load the list.");return;}
+    const [L,R,N,C]=await Promise.all([getCSV(LIST_CSV),getCSV(RECORDS_CSV),getCSV(NEWS_CSV,true),getCSV(CHANGELOG_CSV,true)]);
 
     levels=L.filter(l=>l.level).map(l=>({key:"l"+key(l.level),pos:+l.position,name:l.level,
       points:parseFloat(l.points)||0,creator:l.creator,verifier:l.verifier,id:l["level id"],
@@ -187,7 +201,7 @@ async function load(){
       if(!pmap[pk])pmap[pk]={key:pk,name:r.player,done:{}};
       if(pmap[pk].done[l.key])return;
       const isVerif=key(r.player)===key(l.verifier);
-      const rec={player:r.player,pk,level:l,video:r.video||(isVerif?l.listVideo:""),date:r.date,isVerif,order:i};
+      const rec={player:r.player,pk,level:l,video:(r.video||"").trim()||(isVerif?l.listVideo:""),date:r.date,isVerif,order:i};
       pmap[pk].done[l.key]=rec;l.records.push(rec);
     });
     levels.forEach(l=>l.records.sort((a,b)=>(b.isVerif-a.isVerif)||(dateVal(a.date)-dateVal(b.date))||(a.order-b.order)));
@@ -203,116 +217,115 @@ async function load(){
     news=N.filter(n=>n.title||n.post).map((n,i)=>({...n,_i:i})).sort(byDate);
     changelog=C.filter(c=>c.change).map((c,i)=>({...c,_i:i})).sort(byDate);
 
+    state.selLevel=levels[0]?.key||null;
+    state.selPlayer=players[0]?.key||null;
     route();
   }catch(e){
     console.error(e);
-    showMessage("Couldn't load the spreadsheet. Check that each tab is published to the web as CSV and that the links are pasted correctly.");
+    document.getElementById("view").innerHTML=`<p class="message">Couldn't load the spreadsheet. Check that the List and Records tabs are published to the web as CSV.</p>`;
   }
 }
-function showMessage(t){document.getElementById("view").innerHTML=`<p class="message outline-sm">${t}</p>`;}
 
 /* ---------- list page ---------- */
-function levelCard(l){
-  const isOpen=open.has(l.key),n=l.records.length;
-  return `<div class="card ${isOpen?"open":""}" data-key="${esc(l.key)}">
-    <button class="card-head" data-act="toggle" aria-expanded="${isOpen}">
-      <span class="rank outline ${rankClass(l.pos)}">#${l.pos}</span>
-      <span class="head-text"><span class="title outline">${esc(l.name)}</span>
-        <span class="sub">by ${esc(l.creator||"?")} · verified by ${esc(l.verifier||"?")} · ${n} victor${n===1?"":"s"}</span></span>
-      <span class="pts outline-sm">★ ${fmt(l.points)}</span><span class="chev" aria-hidden="true">▼</span>
-    </button>
-    <div class="card-body">${isOpen?levelBody(l):""}</div></div>`;
+function levelItem(l){
+  return `<button class="item ${l.key===state.selLevel?"sel":""}" data-act="pick" data-key="${esc(l.key)}">
+    <span class="rk ${rankClass(l.pos)}">#${l.pos}</span>
+    <span><div class="nm">${esc(l.name)}</div>
+      <div class="meta">by ${esc(l.creator||"?")} · verified by ${esc(l.verifier||"?")}</div></span>
+    <span class="pt">${fmt(l.points)}<small>pts</small></span></button>`;
 }
-function levelBody(l){
+function levelPanel(l){
+  if(!l)return `<p class="message">Pick a level.</p>`;
   const recs=l.records;
-  let idx=chosen[l.key];
-  if(idx==null||idx>=recs.length)idx=recs.length?0:-1;
-  const chips=recs.map((r,i)=>`<button class="chip ${i===idx?"active":""}" data-act="victor" data-i="${i}">${r.isVerif?"★ ":""}${esc(r.player)}${ytId(r.video)||isUrl(r.video)?" ▶":""}</button>`).join("");
-  return `${l.id?`<button class="btn" data-act="copy" data-id="${esc(l.id)}">Copy ID: ${esc(l.id)}</button>`:""}
-    <h4 class="outline-sm">Victors (${recs.length})</h4>
-    ${recs.length?`<div class="chips">${chips}</div>${videoBlock(recs[idx])}`:`<p class="muted">Nobody has beaten this yet.</p>`}`;
-}
-function videoBlock(r){
-  const cap=`${esc(r.player)}${r.isVerif?" (verification)":""}${r.date?" · "+esc(r.date):""}`;
-  const id=ytId(r.video);
-  if(id)return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${cap}" allowfullscreen loading="lazy"></iframe></div><p class="vcap">${cap}</p>`;
-  if(isUrl(r.video))return `<p class="vcap">${cap} · <a href="${esc(r.video.trim())}" target="_blank" rel="noopener">Watch video</a></p>`;
-  return `<div class="novideo">No video yet for ${cap}</div>`;
+  let idx=state.chosen[l.key];if(idx==null||idx>=recs.length)idx=0;
+  const cur=recs[idx];
+  const id=cur&&ytId(cur.video);
+  const media=id?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(cur.player)} on ${esc(l.name)}" allowfullscreen></iframe></div>`
+    :`<div class="novideo">${cur&&isUrl(cur.video)?`<a href="${esc(cur.video)}" target="_blank" rel="noopener">Watch ${esc(cur.player)}'s video</a>`:"No video yet"}</div>`;
+  const victors=recs.map((r,i)=>`<button class="vrow ${i===idx?"sel":""}" data-act="victor" data-i="${i}">
+      <span class="grow">${esc(r.player)}${r.isVerif?`<span class="badge">Verifier</span>`:""}</span>
+      ${r.date?`<span class="date">${esc(r.date)}</span>`:""}
+      ${ytId(r.video)||isUrl(r.video)?`<span class="play" aria-label="has video">▶</span>`:`<span class="noplay">no video</span>`}
+    </button>`).join("");
+  return `${media}<div class="pbody">
+    <div class="ptitle"><span class="rk ${rankClass(l.pos)}">#${l.pos}</span><h2>${esc(l.name)}</h2></div>
+    <p class="psub">by ${esc(l.creator||"?")} · verified by ${esc(l.verifier||"?")}</p>
+    <div class="facts">
+      <div class="fact"><small>Points</small><b>${fmt(l.points)}</b></div>
+      <div class="fact"><small>Victors</small><b>${recs.length}</b></div>
+      <div class="fact"><small>Level ID</small><b>${esc(l.id||"—")}</b>${l.id?`<br><button class="copy" data-act="copy" data-id="${esc(l.id)}">Copy</button>`:""}</div>
+    </div>
+    <h3>Victors</h3>
+    ${recs.length?`<div class="vlist">${victors}</div>`:`<p class="muted">Nobody has beaten this yet.</p>`}
+  </div>`;
 }
 function filteredLevels(){
-  const q=key(query.list);if(!q)return levels;
+  const q=key(state.query.list);if(!q)return levels;
   return levels.filter(l=>[l.name,l.creator,l.verifier,...l.records.map(r=>r.player)].some(s=>key(s).includes(q)));
 }
 
 /* ---------- leaderboard page ---------- */
-function playerCard(p){
-  const isOpen=open.has(p.key),n=p.done.length;
-  return `<div class="card ${isOpen?"open":""}" data-key="${esc(p.key)}">
-    <button class="card-head" data-act="toggle" aria-expanded="${isOpen}">
-      <span class="rank outline ${rankClass(p.rank)}">#${p.rank}</span>
-      <span class="head-text"><span class="title outline">${esc(p.name)}</span>
-        <span class="sub">${n} level${n===1?"":"s"} beaten · Hardest: ${esc(p.done[0]?.level.name||"none")}</span></span>
-      <span class="pts outline-sm">★ ${fmt(p.points)}</span><span class="chev" aria-hidden="true">▼</span>
-    </button>
-    <div class="card-body">${isOpen?playerBody(p):""}</div></div>`;
+function playerItem(p){
+  return `<button class="item ${p.key===state.selPlayer?"sel":""}" data-act="pick" data-key="${esc(p.key)}">
+    <span class="rk ${rankClass(p.rank)}">#${p.rank}</span>
+    <span><div class="nm">${esc(p.name)}</div>
+      <div class="meta">${plural(p.done.length,"level")} beaten · hardest: ${esc(p.done[0]?.level.name||"none")}</div></span>
+    <span class="pt">${fmt(p.points)}<small>pts</small></span></button>`;
 }
-function playerBody(p){
-  const beaten=p.done.map(d=>{
-    const link=isUrl(d.video)?`<a href="${esc(d.video.trim())}" target="_blank" rel="noopener">▶ Video</a>`:"";
-    return `<div class="row"><span class="grow">#${d.level.pos} ${esc(d.level.name)}${d.date?` <span class="date">· ${esc(d.date)}</span>`:""}</span>${link}<span class="rp">★ ${fmt(d.level.points)}</span></div>`;
-  }).join("");
-  const verified=p.verified.map(l=>`<div class="row"><span class="grow">#${l.pos} ${esc(l.name)}</span><span class="tick">✓</span></div>`).join("");
-  return `<div class="stats">
-      <div class="stat"><small>Rank</small><b>#${p.rank}</b></div>
-      <div class="stat"><small>Points</small><b>${fmt(p.points)}</b></div>
-      <div class="stat"><small>Levels beaten</small><b>${p.done.length}</b></div>
-      <div class="stat"><small>Hardest</small><b>${esc(p.done[0]?.level.name||"none")}</b></div>
+function playerPanel(p){
+  if(!p)return `<p class="message">Pick a player.</p>`;
+  const beaten=p.done.map(d=>`<div class="line">
+      <span class="grow"><span class="pos">#${d.level.pos}</span>${esc(d.level.name)}${d.isVerif?`<span class="badge">Verifier</span>`:""}</span>
+      ${d.date?`<span class="date">${esc(d.date)}</span>`:""}
+      ${isUrl(d.video)?`<a class="play" href="${esc(d.video)}" target="_blank" rel="noopener" aria-label="Watch video">▶</a>`:""}
+      <span class="lp">${fmt(d.level.points)}</span></div>`).join("");
+  const verified=p.verified.map(l=>`<div class="line"><span class="grow"><span class="pos">#${l.pos}</span>${esc(l.name)}</span></div>`).join("");
+  return `<div class="pbody">
+    <div class="ptitle"><span class="rk ${rankClass(p.rank)}">#${p.rank}</span><h2>${esc(p.name)}</h2></div>
+    <div class="facts">
+      <div class="fact"><small>Points</small><b>${fmt(p.points)}</b></div>
+      <div class="fact"><small>Levels beaten</small><b>${p.done.length}</b></div>
+      <div class="fact"><small>Hardest</small><b>${esc(p.done[0]?.level.name||"—")}</b></div>
     </div>
-    <h4 class="outline-sm">Levels beaten</h4>${beaten||`<p class="muted">None yet.</p>`}
-    ${verified?`<h4 class="outline-sm">Verified</h4>${verified}`:""}`;
+    <h3>Completions</h3>${beaten||`<p class="muted">None yet.</p>`}
+    ${verified?`<h3>Verified</h3>${verified}`:""}
+  </div>`;
 }
 function filteredPlayers(){
-  const q=key(query.leaderboard);if(!q)return players;
+  const q=key(state.query.leaderboard);if(!q)return players;
   return players.filter(p=>key(p.name).includes(q));
 }
 
 /* ---------- news, changelog, rules ---------- */
 function newsPage(){
-  if(!news.length)return `<p class="message outline-sm">No news yet.</p>`;
-  return news.map(n=>`<article class="panel">
-    <h2 class="outline">${esc(n.title||"Update")}</h2>
-    ${n.date?`<p class="date">${esc(n.date)}</p>`:""}
-    <p class="post">${esc(n.post)}</p></article>`).join("");
+  const body=news.length?news.map(n=>`<article class="card"><h2>${esc(n.title||"Update")}</h2>
+    ${n.date?`<p class="when">${esc(n.date)}</p>`:""}<p class="post">${esc(n.post)}</p></article>`).join("")
+    :`<p class="message">No news yet.</p>`;
+  return `<div class="narrow"><div class="page-head"><h1>News</h1></div>${body}</div>`;
 }
 function changelogPage(){
-  if(!changelog.length)return `<p class="message outline-sm">No changes logged yet.</p>`;
-  return `<div class="panel">${changelog.map(c=>`<div class="log"><span class="when outline-sm">${esc(c.date||"")}</span><span>${esc(c.change)}</span></div>`).join("")}</div>`;
+  const body=changelog.length?`<div class="card">${changelog.map(c=>`<div class="log"><span class="when muted">${esc(c.date||"")}</span><span>${esc(c.change)}</span></div>`).join("")}</div>`
+    :`<p class="message">No changes logged yet.</p>`;
+  return `<div class="narrow"><div class="page-head"><h1>Changelog</h1></div>${body}</div>`;
 }
 function rulesPage(){
-  return `<div class="rules">
-  <section class="panel">
-    <h2 class="outline">Level rules</h2>
-    <ul>
-      <li><b>Length:</b> Levels must be at least medium length. Levels made before this rule are allowed to stay on the list.</li>
-      <li><b>Who can submit:</b> Levels can only be submitted by the creator of the level.</li>
-      <li><b>Gameplay:</b> Levels need to look decent. A layout is fine, but it must look good.</li>
-      <li><b>Verification:</b> All levels must be verified before they can be placed. A video of the verification must also be provided with audible click sounds. Please submit levels in the forum on Discord.</li>
-      <li><b>No hacking:</b> Just don't.</li>
-      <li><b>NONGs:</b> NONGs are allowed as long as you say what the NONG and the original song are.</li>
-      <li><b>CPS limit:</b> 15 CPS max.</li>
-    </ul>
-  </section>
-  <section class="panel">
-    <h2 class="outline">Player rules</h2>
-    <ul>
-      <li><b>Proof:</b> Completions must be legitimate, and there must be video proof with audible click sounds.</li>
-      <li><b>FPS limit:</b> No FPS higher than 360.</li>
-      <li><b>No cheats:</b> Cheats such as show hitboxes or noclip can't be used (if you're unsure, ask on Discord). Show hitboxes on death is allowed.</li>
-      <li><b>Routes:</b> You must follow the intended route and can't take any skips that make the level easier.</li>
-    </ul>
-  </section>
-  <section class="panel">
-    <h2 class="outline">Points</h2>
+  return `<div class="narrow rules"><div class="page-head"><h1>Rules</h1></div>
+  <section class="card"><h2>Level rules</h2><ul>
+    <li><b>Length:</b> Levels must be at least medium length. Levels made before this rule are allowed to stay on the list.</li>
+    <li><b>Who can submit:</b> Levels can only be submitted by the creator of the level.</li>
+    <li><b>Gameplay:</b> Levels need to look decent. A layout is fine, but it must look good.</li>
+    <li><b>Verification:</b> All levels must be verified before they can be placed. A video of the verification must also be provided with audible click sounds. Please submit levels in the forum on Discord.</li>
+    <li><b>No hacking:</b> Just don't.</li>
+    <li><b>NONGs:</b> NONGs are allowed as long as you say what the NONG and the original song are.</li>
+    <li><b>CPS limit:</b> 15 CPS max.</li>
+  </ul></section>
+  <section class="card"><h2>Player rules</h2><ul>
+    <li><b>Proof:</b> Completions must be legitimate, and there must be video proof with audible click sounds.</li>
+    <li><b>FPS limit:</b> No FPS higher than 360.</li>
+    <li><b>No cheats:</b> Cheats such as show hitboxes or noclip can't be used (if you're unsure, ask on Discord). Show hitboxes on death is allowed.</li>
+    <li><b>Routes:</b> You must follow the intended route and can't take any skips that make the level easier.</li>
+  </ul></section>
+  <section class="card"><h2>Points</h2>
     <p>Only the top 50 levels are shown on the main list. Each level's points are based on where it's placed, with the number one spot worth 250 points (a calculation is used for the points), and the points decrease as you go down the list.</p>
     <p>Points always match a level's <b>current</b> position. If a level moves up or down the list, the points for it change for everyone who's beaten it. Your total score is all your completed levels' points added up. Points change with position because otherwise it could become unfair.</p>
   </section></div>`;
@@ -320,47 +333,49 @@ function rulesPage(){
 
 /* ---------- routing & rendering ---------- */
 const pages=["list","leaderboard","news","changelog","rules"];
-function currentPage(){const h=location.hash.slice(1);return pages.includes(h)?h:"list";}
+const page=()=>{const h=location.hash.slice(1);return pages.includes(h)?h:"list";};
 
 function route(){
-  const page=currentPage();
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+page));
+  const p=page();
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+p));
   const view=document.getElementById("view");
-  if(page==="list"||page==="leaderboard"){
-    const ph=page==="list"?"Search levels, creators, verifiers or players…":"Search players…";
-    view.innerHTML=`<input class="search" id="search" type="search" placeholder="${ph}" aria-label="${ph}" value="${esc(query[page])}"><div id="cards"></div>`;
-    document.getElementById("search").addEventListener("input",e=>{query[page]=e.target.value;renderCards();});
-    renderCards();
-  }else if(page==="news")view.innerHTML=newsPage();
-  else if(page==="changelog")view.innerHTML=changelogPage();
-  else view.innerHTML=rulesPage();
+  if(p==="list"||p==="leaderboard"){
+    const isList=p==="list";
+    const title=isList?"The list":"Leaderboard";
+    const sub=isList?`${plural(levels.length,"level")} · points by position, #1 is worth 250`:`${plural(players.length,"player")} · points from every level beaten`;
+    const ph=isList?"Search levels, creators, verifiers or players":"Search players";
+    view.innerHTML=`<div class="split"><section>
+        <div class="page-head"><h1>${title}</h1><p>${sub}</p></div>
+        <input class="search" id="search" type="search" placeholder="${ph}" aria-label="${ph}" value="${esc(state.query[p])}">
+        <div class="rows" id="rows"></div></section>
+      <aside class="panel" id="panel"></aside></div>`;
+    document.getElementById("search").addEventListener("input",e=>{state.query[p]=e.target.value;renderRows();});
+    renderRows();renderPanel();
+  }else view.innerHTML=p==="news"?newsPage():p==="changelog"?changelogPage():rulesPage();
+  window.scrollTo(0,0);
 }
-function renderCards(){
-  const page=currentPage(),el=document.getElementById("cards");
-  const items=page==="list"?filteredLevels():filteredPlayers();
-  el.innerHTML=items.length?items.map(page==="list"?levelCard:playerCard).join(""):`<p class="message outline-sm">Nothing matches that search.</p>`;
+function renderRows(){
+  const isList=page()==="list";
+  const items=isList?filteredLevels():filteredPlayers();
+  document.getElementById("rows").innerHTML=items.length?items.map(isList?levelItem:playerItem).join(""):`<p class="message">Nothing matches that search.</p>`;
 }
-function rerenderCard(cardEl){
-  const k=cardEl.dataset.key;
-  const html=k.startsWith("l")?levelCard(levelByKey[k]):playerCard(playerByKey[k]);
-  const tmp=document.createElement("div");tmp.innerHTML=html;
-  const fresh=tmp.firstElementChild;cardEl.replaceWith(fresh);
-  return fresh;
+function renderPanel(){
+  const isList=page()==="list";
+  document.getElementById("panel").innerHTML=isList?levelPanel(levelByKey[state.selLevel]):playerPanel(playerByKey[state.selPlayer]);
 }
 
 document.getElementById("view").addEventListener("click",e=>{
   const btn=e.target.closest("[data-act]");if(!btn)return;
-  const card=btn.closest(".card"),k=card?.dataset.key,act=btn.dataset.act;
-  if(act==="toggle"){
-    open.has(k)?open.delete(k):open.add(k);
-    rerenderCard(card).querySelector(".card-head").focus();
+  const act=btn.dataset.act;
+  if(act==="pick"){
+    if(page()==="list")state.selLevel=btn.dataset.key;else state.selPlayer=btn.dataset.key;
+    document.querySelectorAll(".item").forEach(i=>i.classList.toggle("sel",i===btn));
+    renderPanel();
+    if(window.innerWidth<=980)document.getElementById("panel").scrollIntoView({behavior:"smooth"});
   }else if(act==="victor"){
-    chosen[k]=+btn.dataset.i;
-    rerenderCard(card).querySelector(`.chip[data-i="${btn.dataset.i}"]`)?.focus();
+    state.chosen[state.selLevel]=+btn.dataset.i;renderPanel();
   }else if(act==="copy"){
-    navigator.clipboard.writeText(btn.dataset.id).then(()=>{
-      const old=btn.textContent;btn.textContent="Copied!";setTimeout(()=>btn.textContent=old,1200);
-    });
+    navigator.clipboard.writeText(btn.dataset.id).then(()=>{const t=btn.textContent;btn.textContent="Copied!";setTimeout(()=>btn.textContent=t,1200);});
   }
 });
 window.addEventListener("hashchange",route);
